@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Luxe — Jewelry &amp; Hair Accessories</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #241219;
+    --bg-deep: #1a0d12;
+    --panel: #33202a;
+    --panel-line: #4a3038;
+    --ivory: #f6ece7;
+    --muted: #b99aa0;
+    --gold: #c9a66b;
+    --gold-soft: #e4cfa0;
+    --rose: #c46b7a;
+    --rose-soft: #d98a97;
+    --radius: 14px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--bg);
+    color: var(--ivory);
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-size:12px; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--gold-soft); font-weight:500;
+  }
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:50;
+    background: rgba(26,13,18,0.86);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+  }
+  .logo{font-family:'Cormorant Garamond', serif; font-size:24px; font-weight:600; letter-spacing:0.02em;}
+  .logo span{color:var(--gold-soft); font-style:italic;}
+  .nav-links{display:flex; align-items:center; gap:34px; font-size:14px; color:var(--muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--ivory);}
+  .cart-btn{
+    position:relative; background:none; border:1px solid var(--panel-line);
+    width:38px; height:38px; border-radius:50%; color:var(--ivory);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .cart-btn:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+  #cart-count{
+    position:absolute; top:-6px; right:-6px; background:var(--rose);
+    color:var(--ivory); font-size:11px; width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .menu-toggle{display:none; background:none; border:none; color:var(--ivory); font-size:22px; cursor:pointer;}
+
+  /* hero — the jewelry box */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:100px 32px 90px; text-align:center;
+    background:
+      radial-gradient(ellipse 520px 340px at 50% 8%, rgba(201,166,107,0.16), transparent 65%),
+      var(--bg-deep);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .hero::before, .hero::after{
+    content:""; position:absolute; top:0; bottom:0; width:1px;
+    background: linear-gradient(var(--panel-line), transparent 70%);
+  }
+  .hero::before{left:14%;}
+  .hero::after{right:14%;}
+  .glint{
+    width:64px; height:64px; margin:0 auto 26px; border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    animation: pulse 3.2s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .glint{animation:none;} }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 0 rgba(201,166,107,0.25); }
+    50%{ box-shadow:0 0 0 10px rgba(201,166,107,0); }
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 56px); max-width:680px; margin:0 auto 18px;
+    font-style:italic; font-weight:500;
+  }
+  .hero p{color:var(--muted); font-size:16px; max-width:440px; margin:0 auto 34px;}
+  .btn{
+    display:inline-block; padding:13px 30px; border-radius:100px;
+    font-size:14px; letter-spacing:0.03em; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--rose); color:var(--ivory);}
+  .btn-primary:hover{background:var(--rose-soft);}
+  .btn-outline{border-color:var(--panel-line); color:var(--ivory); background:transparent; margin-left:12px;}
+  .btn-outline:hover{border-color:var(--gold);}
+
+  /* section shell */
+  section{padding:80px 32px;}
+  .section-head{text-align:center; max-width:520px; margin:0 auto 46px;}
+  .section-head h2{font-size:32px; font-style:italic; margin-top:10px;}
+
+  /* categories — compartments */
+  .compartments{
+    display:grid; grid-template-columns:repeat(5, 1fr);
+    border:1px solid var(--panel-line); border-radius:var(--radius); overflow:hidden;
+  }
+  .compartment{
+    padding:36px 12px; text-align:center;
+    border-right:1px solid var(--panel-line);
+    background:var(--panel); transition:background .2s;
+  }
+  .compartment:last-child{border-right:none;}
+  .compartment:hover{background:#3d2632;}
+  .compartment .ring{
+    width:46px; height:46px; margin:0 auto 14px; border-radius:50%;
+    border:1px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    font-size:18px; color:var(--gold-soft); font-family:'Cormorant Garamond', serif;
+  }
+  .compartment p{font-size:13.5px; letter-spacing:0.03em;}
+
+  /* products */
+  .products{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px;
+  }
+  .card{
+    background:var(--panel); border:1px solid var(--panel-line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column;
+  }
+  .card-media{
+    aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+    font-family:'Cormorant Garamond', serif; font-size:15px; font-style:italic; color:var(--gold-soft);
+    background:
+      radial-gradient(circle at 50% 40%, rgba(201,166,107,0.22), transparent 60%),
+      var(--bg-deep);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .card-body{padding:18px; display:flex; flex-direction:column; gap:10px; flex:1;}
+  .card-body .name{font-size:15px;}
+  .card-body .price{color:var(--gold-soft); font-size:14px;}
+  .card-body .add{
+    margin-top:auto; background:transparent; border:1px solid var(--panel-line);
+    color:var(--ivory); padding:10px; border-radius:100px; font-size:13px; cursor:pointer;
+    transition:border-color .2s;
+  }
+  .card-body .add:hover{border-color:var(--gold);}
+
+  /* how to order */
+  .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; max-width:880px; margin:0 auto;}
+  .step{text-align:center; padding:0 12px;}
+  .step .num{
+    font-family:'Cormorant Garamond', serif; font-style:italic; font-size:34px;
+    color:var(--gold); margin-bottom:10px;
+  }
+  .step h3{font-size:17px; margin-bottom:8px; font-weight:500;}
+  .step p{color:var(--muted); font-size:14px;}
+
+  /* footer */
+  footer{
+    border-top:1px solid var(--panel-line); padding:44px 32px; text-align:center;
+  }
+  footer .logo{justify-content:center; display:flex; margin-bottom:14px;}
+  footer p{color:var(--muted); font-size:13px; margin-bottom:18px;}
+  .foot-links{display:flex; gap:20px; justify-content:center; font-size:13px; color:var(--muted); margin-bottom:22px;}
+  .foot-links a:hover{color:var(--ivory);}
+  .copyright{font-size:12px; color:#7d6167;}
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; top:74px; left:0; right:0; background:var(--bg-deep);
+      flex-direction:column; align-items:flex-start; padding:22px 32px; gap:18px;
+      border-bottom:1px solid var(--panel-line);
+      transform:translateY(-130%); transition:transform .25s ease; z-index:40;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .menu-toggle{display:block;}
+    .compartments{grid-template-columns:repeat(2, 1fr);}
+    .compartment{border-bottom:1px solid var(--panel-line);}
+    .compartment:nth-child(2n){border-right:none;}
+    .steps{grid-template-columns:1fr;}
+    .hero::before,.hero::after{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="#" class="logo">little<span>luxe</span></a>
+    <div class="nav-links" id="nav-links">
+      <a href="#shop">Shop</a>
+      <a href="#order">How to order</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <button class="cart-btn" id="cart-btn" aria-label="View cart, 0 items">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L4.5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span id="cart-count">0</span>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="glint" aria-hidden="true">&#10022;</div>
+    <p class="eyebrow">Everyday jewelry &middot; hair accessories</p>
+    <h1>Small pieces, kept close</h1>
+    <p>A little box of earrings, rings, necklaces, bracelets and hair accessories — priced for every day, not just special occasions.</p>
+    <a href="#shop" class="btn btn-primary">Open the box</a>
+    <a href="#order" class="btn btn-outline">How ordering works</a>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Categories</p>
+      <h2>Five compartments, one box</h2>
+    </div>
+    <div class="compartments">
+      <div class="compartment"><div class="ring">E</div><p>Earrings</p></div>
+      <div class="compartment"><div class="ring">R</div><p>Rings</p></div>
+      <div class="compartment"><div class="ring">N</div><p>Necklaces</p></div>
+      <div class="compartment"><div class="ring">B</div><p>Bracelets</p></div>
+      <div class="compartment"><div class="ring">H</div><p>Hair</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Featured</p>
+      <h2>A few favourites</h2>
+    </div>
+    <div class="products" id="product-grid">
+      <div class="card">
+        <div class="card-media">photo</div>
+        <div class="card-body">
+          <p class="name">Pearl drop earrings</p>
+          <p class="price">Rs. 850</p>
+          <button class="add">Add to bag</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">photo</div>
+        <div class="card-body">
+          <p class="name">Thin gold-tone ring</p>
+          <p class="price">Rs. 650</p>
+          <button class="add">Add to bag</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">photo</div>
+        <div class="card-body">
+          <p class="name">Layered chain necklace</p>
+          <p class="price">Rs. 1,450</p>
+          <button class="add">Add to bag</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-media">photo</div>
+        <div class="card-body">
+          <p class="name">Pearl hair clip set</p>
+          <p class="price">Rs. 950</p>
+          <button class="add">Add to bag</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Simple on purpose</p>
+      <h2>How ordering works</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <p class="num">01</p>
+        <h3>Browse and pick</h3>
+        <p>Choose what you like from the shop or from our Instagram and Facebook posts.</p>
+      </div>
+      <div class="step">
+        <p class="num">02</p>
+        <h3>Message us</h3>
+        <p>Send the item name and your address over WhatsApp to confirm your order.</p>
+      </div>
+      <div class="step">
+        <p class="num">03</p>
+        <h3>Pay on delivery</h3>
+        <p>Cash on delivery islandwide. No advance payment needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="logo">little<span>luxe</span></div>
+  <p>Message us on WhatsApp to order or ask about a piece.</p>
+  <div class="foot-links">
+    <a href="https://wa.me/94XXXXXXXXX" target="_blank" rel="noopener">WhatsApp</a>
+    <a href="#" target="_blank" rel="noopener">Instagram</a>
+    <a href="#" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <p class="copyright">&copy; 2026 Little Luxe. Made with care.</p>
+</footer>
+
+<script>
+  var cartCount = 0;
+  var countEl = document.getElementById('cart-count');
+  var cartBtn = document.getElementById('cart-btn');
+  document.querySelectorAll('.card-body .add').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cartCount += 1;
+      countEl.textContent = cartCount;
+      cartBtn.setAttribute('aria-label', 'View cart, ' + cartCount + ' items');
+    });
+  });
+  var menuToggle = document.getElementById('menu-toggle');
+  var navLinks = document.getElementById('nav-links');
+  menuToggle.addEventListener('click', function(){
+    var isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navLinks.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
